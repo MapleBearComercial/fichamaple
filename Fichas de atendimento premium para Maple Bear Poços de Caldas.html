@@ -1,0 +1,1654 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light" style=""><head><meta charset="utf-8">
+    
+    
+    <title>Maple Bear Poços de Caldas - Fichas Estratégicas</title>
+    <style>
+      /* Variáveis de Cores e Estilos */
+      :root {
+        --mb-red: #c62828;
+        --mb-red-light: #e53935;
+        --mb-red-dark: #8e0000;
+        --bg-color: #f4f6f8;
+        --card-bg: #ffffff;
+        --text-main: #2d3748;
+        --text-muted: #718096;
+        --border-color: #e2e8f0;
+        --input-bg: #f7fafc;
+        --focus-ring: rgba(198, 40, 40, 0.2);
+      }
+
+      /* Reset e Base */
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family:
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          'Segoe UI',
+          Roboto,
+          Helvetica,
+          Arial,
+          sans-serif;
+        background-color: var(--bg-color);
+        color: var(--text-main);
+        line-height: 1.5;
+        padding-bottom: 60px;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* Top Bar e Navegação */
+      .top-bar {
+        background-color: #ffffff;
+        border-bottom: 1px solid var(--border-color);
+        padding: 12px 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      }
+
+      .brand-logo {
+        font-weight: 700;
+        color: var(--mb-red);
+        font-size: 1.1rem;
+        letter-spacing: -0.5px;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 15px;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        color: var(--text-main);
+        font-weight: 500;
+        font-size: 0.95rem;
+        padding: 8px 16px;
+        border-radius: 6px;
+        transition: all 0.2s ease;
+      }
+
+      .nav-links a:hover {
+        background-color: var(--input-bg);
+        color: var(--mb-red);
+      }
+
+      .btn-print {
+        background-color: var(--mb-red);
+        color: #fff;
+        border: none;
+        padding: 10px 24px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+      }
+
+      .btn-print:hover {
+        background-color: var(--mb-red-dark);
+      }
+
+      /* Hero e Badges */
+      .hero {
+        background-color: var(--mb-red);
+        color: #ffffff;
+        text-align: center;
+        padding: 48px 20px;
+        margin-bottom: 30px;
+      }
+
+      .hero h1 {
+        font-size: 2.2rem;
+        font-weight: 700;
+        margin-bottom: 12px;
+      }
+
+      .hero p {
+        font-size: 1.1rem;
+        font-weight: 300;
+        opacity: 0.9;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      .badges-container {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 20px;
+      }
+
+      .badge {
+        background-color: rgba(255, 255, 255, 0.2);
+        padding: 6px 16px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        backdrop-filter: blur(4px);
+      }
+
+      /* Container Principal */
+      .container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      .ficha-section {
+        margin-bottom: 80px;
+      }
+
+      .section-header {
+        text-align: center;
+        margin-bottom: 40px;
+      }
+
+      .section-header h2 {
+        font-size: 1.8rem;
+        color: var(--mb-red);
+        margin-bottom: 8px;
+      }
+
+      .section-header p {
+        color: var(--text-muted);
+        font-size: 1.1rem;
+      }
+
+      /* Cards de Blocos */
+      .block {
+        background-color: var(--card-bg);
+        border-radius: 12px;
+        border: 1px solid var(--border-color);
+        box-shadow:
+          0 4px 6px -1px rgba(0, 0, 0, 0.05),
+          0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        margin-bottom: 30px;
+        overflow: hidden;
+      }
+
+      .block-header {
+        background-color: #fafbfc;
+        border-bottom: 1px solid var(--border-color);
+        padding: 16px 24px;
+        display: flex;
+        align-items: center;
+      }
+
+      .block-number {
+        background-color: var(--mb-red);
+        color: #fff;
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        font-weight: 700;
+        font-size: 1rem;
+        margin-right: 16px;
+        flex-shrink: 0;
+      }
+
+      .block-title {
+        font-size: 1.15rem;
+        font-weight: 600;
+        color: var(--text-main);
+      }
+
+      .block-content {
+        padding: 24px;
+      }
+
+      /* Layout Grids */
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+      }
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+      .grid-4 {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+      }
+
+      @media (max-width: 768px) {
+        .grid-2,
+        .grid-3,
+        .grid-4 {
+          grid-template-columns: 1fr;
+        }
+        .top-bar {
+          flex-direction: column;
+          gap: 15px;
+        }
+        .nav-links {
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+      }
+
+      /* Formulários e Inputs */
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 20px;
+      }
+
+      .form-group label {
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: var(--text-main);
+        margin-bottom: 8px;
+      }
+
+      .helper-text {
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        margin-bottom: 8px;
+        margin-top: -6px;
+      }
+
+      input[type='text'],
+      input[type='date'],
+      input[type='time'],
+      input[type='email'],
+      input[type='tel'],
+      input[type='number'],
+      select,
+      textarea {
+        width: 100%;
+        padding: 12px 14px;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        background-color: var(--input-bg);
+        font-family: inherit;
+        font-size: 0.95rem;
+        color: var(--text-main);
+        transition: all 0.2s;
+      }
+
+      textarea {
+        resize: vertical;
+        min-height: 80px;
+      }
+
+      input:focus,
+      select:focus,
+      textarea:focus {
+        outline: none;
+        border-color: var(--mb-red);
+        background-color: #fff;
+        box-shadow: 0 0 0 3px var(--focus-ring);
+      }
+
+      /* Elementos interativos (Chips) */
+      .options-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .chip-label {
+        cursor: pointer;
+        display: inline-flex;
+      }
+
+      .chip-label input {
+        display: none;
+      }
+
+      .chip-text {
+        padding: 8px 16px;
+        background-color: var(--input-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 20px;
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        transition: all 0.2s;
+        user-select: none;
+      }
+
+      .chip-label input:checked + .chip-text {
+        background-color: var(--mb-red-light);
+        color: #fff;
+        border-color: var(--mb-red-light);
+      }
+
+      /* Timeline de Follow-up (Ficha 2) */
+      .timeline {
+        position: relative;
+        padding-left: 30px;
+      }
+
+      .timeline::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 11px;
+        width: 2px;
+        background-color: var(--border-color);
+      }
+
+      .timeline-item {
+        position: relative;
+        margin-bottom: 30px;
+        background: var(--input-bg);
+        padding: 20px;
+        border-radius: 8px;
+        border: 1px solid var(--border-color);
+      }
+
+      .timeline-item:last-child {
+        margin-bottom: 0;
+      }
+
+      .timeline-item::before {
+        content: '';
+        position: absolute;
+        width: 14px;
+        height: 14px;
+        background-color: var(--mb-red);
+        border: 3px solid #fff;
+        border-radius: 50%;
+        left: -25px;
+        top: 24px;
+        box-shadow: 0 0 0 1px var(--border-color);
+      }
+
+      .action-number {
+        font-weight: 700;
+        color: var(--mb-red);
+        margin-bottom: 15px;
+        font-size: 1.05rem;
+        border-bottom: 1px dashed var(--border-color);
+        padding-bottom: 8px;
+      }
+
+      /* Divisores */
+      .divider {
+        height: 1px;
+        background-color: var(--border-color);
+        margin: 25px 0;
+        border: none;
+      }
+
+      /* Rodapé */
+      .footer {
+        text-align: center;
+        padding: 30px;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        border-top: 1px solid var(--border-color);
+        margin-top: 60px;
+      }
+
+      /* Impressão */
+      @media print {
+        body {
+          background-color: #fff;
+          color: #000;
+        }
+        .top-bar,
+        .hero p,
+        .badges-container {
+          display: none !important;
+        }
+        .hero {
+          background-color: transparent;
+          color: var(--mb-red);
+          padding: 20px 0 10px;
+          margin-bottom: 20px;
+          border-bottom: 2px solid var(--mb-red);
+        }
+        .container {
+          max-width: 100%;
+          padding: 0;
+        }
+        .block {
+          box-shadow: none;
+          border: 1px solid #ddd;
+          break-inside: avoid;
+          margin-bottom: 20px;
+        }
+        .block-header {
+          background-color: #f1f1f1;
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+        .block-number {
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+        .ficha-section {
+          page-break-after: always;
+          margin-bottom: 0;
+        }
+        input,
+        select,
+        textarea {
+          border: 1px solid #ccc;
+          background-color: transparent !important;
+          -webkit-print-color-adjust: exact;
+        }
+        .chip-text {
+          border: 1px solid #999;
+          color: #333;
+        }
+        .chip-label input:checked + .chip-text {
+          background-color: #e0e0e0 !important;
+          color: #000;
+          border-color: #666;
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+        .timeline::before {
+          background-color: #ddd;
+        }
+        .timeline-item {
+          border: 1px solid #ccc;
+          break-inside: avoid;
+        }
+      }
+    </style>
+  </head>
+  <body style="">
+    
+    <div class="top-bar">
+      <div class="brand-logo">Maple Bear Poços de Caldas</div>
+      <div class="nav-links">
+        <a href="#ficha1">Ficha 1 (Pré)</a>
+        <a href="#ficha2">Ficha 2 (Pós)</a>
+      </div>
+      <button class="btn-print">Imprimir Fichas</button>
+    </div>
+
+    
+    <header class="hero">
+      <h1>Inteligência e Acolhimento</h1>
+      <p>Documentação estratégica para um atendimento premium e personalizado.</p>
+      <div class="badges-container">
+        <span class="badge">✨ Otimizado para Tablet</span>
+        <span class="badge">🖨️ Impressão Automática Refinada</span>
+      </div>
+    </header>
+
+    <div class="container">
+      
+      <section id="ficha1" class="ficha-section">
+        <div class="section-header">
+          <h2>Ficha 1 — Conhecendo a Família</h2>
+          <p>Antes da visita, um olhar atencioso para acolher melhor cada família.</p>
+        </div>
+
+        
+        <div class="block">
+          <div class="block-header">
+            <div class="block-number">1</div>
+            <div class="block-title">Informações do Atendimento</div>
+          </div>
+          <div class="block-content">
+            <div class="grid-3">
+              <div class="form-group">
+                <label>Data do atendimento</label>
+                <input type="date">
+              </div>
+              <div class="form-group">
+                <label>Horário</label>
+                <input type="time">
+              </div>
+              <div class="form-group">
+                <label>Consultor responsável</label>
+                <input type="text" placeholder="Nome do consultor">
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="form-group">
+                <label>Como vocês chegaram até a gente?</label>
+                <select>
+                  <option value="">Selecione...</option>
+                  <option>Instagram</option>
+                  <option>Indicação</option>
+                  <option>Google</option>
+                  <option>Evento</option>
+                  <option>Outdoor</option>
+                  <option>Amigos</option>
+                  <option>Redes Sociais</option>
+                  <option>Outro</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>É a primeira visita de vocês à escola?</label>
+                <div class="options-group">
+                  <label class="chip-label"><input type="radio" name="primeira_visita"><span class="chip-text">Sim, primeira vez</span></label>
+                  <label class="chip-label"><input type="radio" name="primeira_visita"><span class="chip-text">Não, já visitamos</span></label>
+                </div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>A família já conhecia a metodologia Maple Bear?</label>
+              <div class="options-group">
+                <label class="chip-label"><input type="radio" name="conhecia_mb"><span class="chip-text">Sim, conhecemos bem</span></label>
+                <label class="chip-label"><input type="radio" name="conhecia_mb"><span class="chip-text">Apenas de ouvir falar</span></label>
+                <label class="chip-label"><input type="radio" name="conhecia_mb"><span class="chip-text">Ainda não</span></label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        
+        <div class="block">
+          <div class="block-header">
+            <div class="block-number">2</div>
+            <div class="block-title">Sobre a Criança</div>
+          </div>
+          <div class="block-content">
+            <div class="grid-4">
+              <div class="form-group" style="grid-column: span 2">
+                <label>Nome da criança</label>
+                <input type="text" placeholder="Nome completo">
+              </div>
+              <div class="form-group">
+                <label>Data de nascimento</label>
+                <input type="date">
+              </div>
+              <div class="form-group">
+                <label>Idade atual</label>
+                <input type="text" placeholder="Ex: 3 anos">
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="form-group">
+                <label>Turma pretendida</label>
+                <input type="text" placeholder="Ex: Toddler, Nursery...">
+              </div>
+              <div class="form-group">
+                <label>Qual a previsão ideal para a entrada?</label>
+                <select>
+                  <option value="">Selecione...</option>
+                  <option>Imediata</option>
+                  <option>Próximo semestre</option>
+                  <option>Próximo ano</option>
+                  <option>Apenas conhecendo por enquanto</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>A criança já frequenta ou frequentou alguma escola?</label>
+              <div class="options-group">
+                <label class="chip-label"><input type="radio" name="estuda"><span class="chip-text">Sim</span></label>
+                <label class="chip-label"><input type="radio" name="estuda"><span class="chip-text">Não, será a primeira escola</span></label>
+              </div>
+            </div>
+
+            <div class="grid-3" style="background: var(--bg-color); padding: 15px; border-radius: 8px">
+              <div class="form-group">
+                <label>Se sim, em qual escola?</label>
+                <input type="text" placeholder="Nome da escola atual/anterior">
+              </div>
+              <div class="form-group">
+                <label>Qual a turma?</label>
+                <input type="text">
+              </div>
+              <div class="form-group">
+                <label>Como foi a adaptação até hoje?</label>
+                <select>
+                  <option value="">Selecione...</option>
+                  <option>Muito boa</option>
+                  <option>Boa</option>
+                  <option>Regular</option>
+                  <option>Difícil</option>
+                  <option>Muito difícil</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-top: 20px">
+              <label>Vocês estão conhecendo outras escolas também?</label>
+              <div class="options-group">
+                <label class="chip-label"><input type="radio" name="outras_escolas"><span class="chip-text">Sim</span></label>
+                <label class="chip-label"><input type="radio" name="outras_escolas"><span class="chip-text">Não, viemos direto para cá</span></label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        
+        <div class="block">
+          <div class="block-header">
+            <div class="block-number">3</div>
+            <div class="block-title">Sobre a Família</div>
+          </div>
+          <div class="block-content">
+            <div class="grid-2">
+              <div class="form-group">
+                <label>Nome do Pai / Responsável</label>
+                <input type="text">
+              </div>
+              <div class="form-group">
+                <label>Profissão do Pai</label>
+                <input type="text">
+              </div>
+              <div class="form-group">
+                <label>Telefone do Pai</label>
+                <input type="tel" placeholder="(  ) _____-____">
+              </div>
+              <div class="form-group">
+                <label>E-mail do Pai</label>
+                <input type="email">
+              </div>
+            </div>
+
+            <hr class="divider">
+
+            <div class="grid-2">
+              <div class="form-group">
+                <label>Nome da Mãe / Responsável</label>
+                <input type="text">
+              </div>
+              <div class="form-group">
+                <label>Profissão da Mãe</label>
+                <input type="text">
+              </div>
+              <div class="form-group">
+                <label>Telefone da Mãe</label>
+                <input type="tel" placeholder="(  ) _____-____">
+              </div>
+              <div class="form-group">
+                <label>E-mail da Mãe</label>
+                <input type="email">
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-top: 15px">
+              <label>Em casa, quem costuma participar mais das decisões escolares?</label>
+              <div class="options-group">
+                <label class="chip-label"><input type="radio" name="decisao_escolar"><span class="chip-text">Pai</span></label>
+                <label class="chip-label"><input type="radio" name="decisao_escolar"><span class="chip-text">Mãe</span></label>
+                <label class="chip-label"><input type="radio" name="decisao_escolar"><span class="chip-text">Ambos juntos</span></label>
+                <label class="chip-label"><input type="radio" name="decisao_escolar"><span class="chip-text">Outro formato</span></label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>A criança possui irmãos?</label>
+              <div class="options-group">
+                <label class="chip-label"><input type="radio" name="irmaos"><span class="chip-text">Sim</span></label>
+                <label class="chip-label"><input type="radio" name="irmaos"><span class="chip-text">Não</span></label>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Se sim, qual o nome, idade e onde estudam?</label>
+              <input type="text" placeholder="Ex: Lucas, 7 anos, estuda na Escola X">
+            </div>
+          </div>
+        </div>
+
+        
+        <div class="block">
+          <div class="block-header">
+            <div class="block-number">4</div>
+            <div class="block-title">Rotina e Desenvolvimento</div>
+          </div>
+          <div class="block-content">
+            <div class="grid-2">
+              <div class="form-group">
+                <label>A criança faz alguma atividade extracurricular?</label>
+                <div class="options-group">
+                  <label class="chip-label"><input type="radio" name="atividade"><span class="chip-text">Sim</span></label>
+                  <label class="chip-label"><input type="radio" name="atividade"><span class="chip-text">Não</span></label>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Quais atividades?</label>
+                <input type="text" placeholder="Ex: Natação, ballet, musicalização...">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>No dia a dia, a criança convive bastante com outras crianças?</label>
+              <div class="options-group">
+                <label class="chip-label"><input type="radio" name="convivio"><span class="chip-text">Sim, frequentemente</span></label>
+                <label class="chip-label"><input type="radio" name="convivio"><span class="chip-text">Às vezes</span></label>
+                <label class="chip-label"><input type="radio" name="convivio"><span class="chip-text">Pouco</span></label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>A família conta com uma rede de apoio próxima?</label>
+              <div class="options-group">
+                <label class="chip-label"><input type="checkbox"><span class="chip-text">Avós</span></label>
+                <label class="chip-label"><input type="checkbox"><span class="chip-text">Tios</span></label>
+                <label class="chip-label"><input type="checkbox"><span class="chip-text">Babá</span></label>
+                <label class="chip-label"><input type="checkbox"><span class="chip-text">Cuidadores</span></label>
+                <label class="chip-label"><input type="checkbox"><span class="chip-text">Não temos no momento</span></label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Como vocês descreveriam o jeitinho e a personalidade da criança?</label>
+              <div class="options-group" style="margin-bottom: 10px">
+                <label class="chip-label"><input type="checkbox"><span class="chip-text">Mais ativa / Líder</span></label>
+                <label class="chip-label"><input type="checkbox"><span class="chip-text">Comunicativa / Expressiva</span></label>
+                <label class="chip-label"><input type="checkbox"><span class="chip-text">Observadora / Analítica</span></label>
+                <label class="chip-label"><input type="checkbox"><span class="chip-text">Tranquila / Conciliadora</span></label>
+              </div>
+              <textarea placeholder="Conte um pouquinho mais sobre como a criança é em casa..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        
+        <div class="block">
+          <div class="block-header">
+            <div class="block-number">5</div>
+            <div class="block-title">Saúde, Rotina e Cuidados</div>
+          </div>
+          <div class="block-content">
+            <div class="grid-2">
+              <div class="form-group">
+                <label>Existe alguma questão de saúde que mereça nossa atenção?</label>
+                <div class="options-group">
+                  <label class="chip-label"><input type="radio" name="saude"><span class="chip-text">Sim</span></label>
+                  <label class="chip-label"><input type="radio" name="saude"><span class="chip-text">Não</span></label>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Se sim, qual?</label>
+                <input type="text" placeholder="Alergias, asma, etc.">
+              </div>
+            </div>
+
+            <div class="grid-3">
+              <div class="form-group">
+                <label>Possui restrição alimentar?</label>
+                <input type="text" placeholder="Ex: Intolerância à lactose">
+              </div>
+              <div class="form-group">
+                <label>Existe seletividade alimentar?</label>
+                <input type="text" placeholder="Sim/Não - Detalhes">
+              </div>
+              <div class="form-group">
+                <label>Tem dificuldade com algo?</label>
+                <input type="text" placeholder="Texturas, sabores...">
+              </div>
+            </div>
+
+            <div class="grid-4" style="background: var(--input-bg);
+                padding: 15px;
+                border-radius: 8px;
+                border: 1px solid var(--border-color);
+                margin-top: 10px;">
+              <div class="form-group">
+                <label>A criança já consome açúcar?</label>
+                <select>
+                  <option>Sim</option>
+                  <option>Não</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Usa fralda?</label>
+                <select>
+                  <option>Sim</option>
+                  <option>Não</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Já iniciou desfralde?</label>
+                <select>
+                  <option>Sim</option>
+                  <option>Não</option>
+                  <option>Não se aplica</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Usa chupeta?</label>
+                <select>
+                  <option>Sim</option>
+                  <option>Não</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Usa mamadeira?</label>
+                <select>
+                  <option>Sim</option>
+                  <option>Não</option>
+                </select>
+              </div>
+              <div class="form-group" style="grid-column: span 3">
+                <label>Possui rotina de sono estruturada?</label>
+                <select>
+                  <option>Sim, dorme bem a noite toda</option>
+                  <option>Acorda algumas vezes</option>
+                  <option>Tem dificuldade para dormir</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-top: 20px">
+              <label>Tem mais alguma informação importante que a escola deveria saber para acolhermos a criança da melhor
+                forma?</label>
+              <textarea placeholder="Fique à vontade para detalhar..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        
+        <div class="block">
+          <div class="block-header">
+            <div class="block-number">6</div>
+            <div class="block-title">Expectativas da Família</div>
+          </div>
+          <div class="block-content">
+            <div class="form-group">
+              <label>O que motivou vocês a buscarem uma escola exatamente neste momento?</label>
+              <input type="text">
+            </div>
+            <div class="grid-2">
+              <div class="form-group">
+                <label>O que é absolutamente essencial para vocês em uma escola?</label>
+                <input type="text" placeholder="O que não pode faltar...">
+              </div>
+              <div class="form-group">
+                <label>E o que vocês NÃO gostariam de encontrar de jeito nenhum?</label>
+                <input type="text" placeholder="O que seria um problema...">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Qual é o maior sonho de vocês para o futuro da criança?</label>
+              <input type="text">
+            </div>
+            <div class="grid-2">
+              <div class="form-group">
+                <label>O que faria vocês sentirem: "Uau, encontramos a escola certa"?</label>
+                <input type="text">
+              </div>
+              <div class="form-group">
+                <label>Existe alguma preocupação ou receio em relação à adaptação?</label>
+                <input type="text">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>O que vocês esperam sentir ao visitar nossa escola hoje?</label>
+              <input type="text">
+            </div>
+          </div>
+        </div>
+
+        
+        <div class="block">
+          <div class="block-header">
+            <div class="block-number">7</div>
+            <div class="block-title">Perfil de Decisão</div>
+          </div>
+          <div class="block-content">
+            <div class="form-group">
+              <label>Na hora de tomar a decisão final, o que vai pesar mais para a família?</label>
+              <div class="options-group">
+                <label class="chip-label"><input type="checkbox"><span class="chip-text">Acolhimento</span></label>
+                <label class="chip-label"><input type="checkbox"><span class="chip-text">Segurança</span></label>
+                <label class="chip-label"><input type="checkbox"><span class="chip-text">Metodologia</span></label>
+                <label class="chip-label"><input type="checkbox"><span class="chip-text">Inglês</span></label>
+                <label class="chip-label"><input type="checkbox"><span class="chip-text">Desenvolvimento emocional</span></label>
+                <label class="chip-label"><input type="checkbox"><span class="chip-text">Estrutura</span></label>
+                <label class="chip-label"><input type="checkbox"><span class="chip-text">Alimentação</span></label>
+                <label class="chip-label"><input type="checkbox"><span class="chip-text">Rotina</span></label>
+                <label class="chip-label"><input type="checkbox"><span class="chip-text">Valores</span></label>
+                <label class="chip-label"><input type="checkbox"><span class="chip-text">Localização</span></label>
+                <label class="chip-label"><input type="checkbox"><span class="chip-text">Investimento</span></label>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="form-group">
+                <label>Como vocês preferem receber nossas informações e próximos passos?</label>
+                <div class="options-group">
+                  <label class="chip-label"><input type="radio" name="contato_pref"><span class="chip-text">WhatsApp</span></label>
+                  <label class="chip-label"><input type="radio" name="contato_pref"><span class="chip-text">Ligação</span></label>
+                  <label class="chip-label"><input type="radio" name="contato_pref"><span class="chip-text">E-mail</span></label>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Qual o nível de urgência de vocês para tomar essa decisão?</label>
+                <div class="options-group">
+                  <label class="chip-label"><input type="radio" name="urgencia"><span class="chip-text">Alta</span></label>
+                  <label class="chip-label"><input type="radio" name="urgencia"><span class="chip-text">Média</span></label>
+                  <label class="chip-label"><input type="radio" name="urgencia"><span class="chip-text">Baixa (pesquisando)</span></label>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Existe algo que poderia impedir a matrícula de vocês com a gente hoje ou nas próximas semanas?</label>
+              <textarea placeholder="Ex: Mudança de cidade, aguardando resposta de trabalho, alinhamento financeiro..."></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      
+      <section id="ficha2" class="ficha-section">
+        <div class="section-header">
+          <h2>Ficha 2 — Relatório Estratégico Comercial</h2>
+          <p>Após a visita, inteligência comercial com sensibilidade, clareza e continuidade.</p>
+        </div>
+
+        
+        <div class="block">
+          <div class="block-header">
+            <div class="block-number">1</div>
+            <div class="block-title">Resumo do Atendimento</div>
+          </div>
+          <div class="block-content">
+            <div class="grid-4">
+              <div class="form-group">
+                <label>Data</label>
+                <input type="date">
+              </div>
+              <div class="form-group">
+                <label>Horário</label>
+                <input type="time">
+              </div>
+              <div class="form-group">
+                <label>Tempo total de visita</label>
+                <input type="text" placeholder="Ex: 1h30">
+              </div>
+              <div class="form-group">
+                <label>Consultor</label>
+                <input type="text">
+              </div>
+            </div>
+            <div class="grid-3">
+              <div class="form-group">
+                <label>Qualidade percebida da conexão</label>
+                <select>
+                  <option value="">Selecione...</option>
+                  <option>Excelente</option>
+                  <option>Boa</option>
+                  <option>Média</option>
+                  <option>Difícil</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Nível de interesse da família</label>
+                <select>
+                  <option value="">Selecione...</option>
+                  <option>Muito alto</option>
+                  <option>Alto</option>
+                  <option>Médio</option>
+                  <option>Baixo</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Chance de fechamento (0 a 10)</label>
+                <input type="number" min="0" max="10" placeholder="Nota de 0 a 10">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        
+        <div class="block">
+          <div class="block-header">
+            <div class="block-number">2</div>
+            <div class="block-title">Perfil Comportamental</div>
+          </div>
+          <div class="block-content">
+            <div class="grid-3">
+              <div class="form-group">
+                <label>Perfil da Mãe</label>
+                <select>
+                  <option value="">Selecione...</option>
+                  <option>Dominante / Líder</option>
+                  <option>Comunicativa / Extrovertida</option>
+                  <option>Analítica / Detalhista</option>
+                  <option>Conciliadora / Acolhedora</option>
+                  <option>Não esteve presente</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Perfil do Pai</label>
+                <select>
+                  <option value="">Selecione...</option>
+                  <option>Dominante / Líder</option>
+                  <option>Comunicativo / Extrovertido</option>
+                  <option>Analítico / Detalhista</option>
+                  <option>Conciliador / Acolhedor</option>
+                  <option>Não esteve presente</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Perfil Geral da Família</label>
+                <select>
+                  <option value="">Selecione...</option>
+                  <option>Mais conservadora</option>
+                  <option>Equilibrada</option>
+                  <option>Moderna / Progressista</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid-3" style="margin-top: 10px">
+              <div class="form-group">
+                <label>Quem aparenta ser o decisor principal?</label>
+                <input type="text" placeholder="Ex: A mãe">
+              </div>
+              <div class="form-group">
+                <label>Quem aparenta ser o influenciador emocional?</label>
+                <input type="text" placeholder="Ex: O pai / A criança">
+              </div>
+              <div class="form-group">
+                <label>Quem aparenta ser o influenciador financeiro?</label>
+                <input type="text" placeholder="Ex: O pai">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Relato detalhado sobre o perfil e dinâmica da família</label>
+              <textarea placeholder="Como se comunicam? O que demonstram valorizar? Houve alguma dinâmica específica entre os pais?"></textarea>
+            </div>
+          </div>
+        </div>
+
+        
+        <div class="block">
+          <div class="block-header">
+            <div class="block-number">3</div>
+            <div class="block-title">Principais Percepções</div>
+          </div>
+          <div class="block-content">
+            <div class="grid-2">
+              <div class="form-group">
+                <label>Principais DORES identificadas</label>
+                <textarea rows="2" placeholder="O que estão tentando resolver?"></textarea>
+              </div>
+              <div class="form-group">
+                <label>Principais DESEJOS da família</label>
+                <textarea rows="2" placeholder="O que eles realmente querem no fundo?"></textarea>
+              </div>
+              <div class="form-group">
+                <label>Principais DÚVIDAS levantadas</label>
+                <textarea rows="2" placeholder="O que perguntaram mais?"></textarea>
+              </div>
+              <div class="form-group">
+                <label>Principais OBJEÇÕES percebidas</label>
+                <textarea rows="2" placeholder="Preço, localização, método?"></textarea>
+              </div>
+            </div>
+
+            <div class="grid-3" style="margin-top: 15px">
+              <div class="form-group">
+                <label>O que MAIS encantou a família?</label>
+                <input type="text">
+              </div>
+              <div class="form-group">
+                <label>O que gerou INSEGURANÇA?</label>
+                <input type="text">
+              </div>
+              <div class="form-group">
+                <label>Momento de maior conexão emocional</label>
+                <input type="text" placeholder="Quando o olho brilhou?">
+              </div>
+            </div>
+
+            <div class="grid-2" style="background: var(--bg-color); padding: 15px; border-radius: 8px; margin-top: 10px">
+              <div class="form-group">
+                <label>Demonstraram comparação com outras escolas?</label>
+                <div class="options-group">
+                  <label class="chip-label"><input type="radio" name="comparacao"><span class="chip-text">Sim</span></label>
+                  <label class="chip-label"><input type="radio" name="comparacao"><span class="chip-text">Não</span></label>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Se sim, quais concorrentes foram mencionados?</label>
+                <input type="text">
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-top: 15px">
+              <label>O investimento aparentou ser confortável para eles?</label>
+              <div class="options-group">
+                <label class="chip-label"><input type="radio" name="investimento_ok"><span class="chip-text">Sim, totalmente</span></label>
+                <label class="chip-label"><input type="radio" name="investimento_ok"><span class="chip-text">Parcialmente (farão esforço)</span></label>
+                <label class="chip-label"><input type="radio" name="investimento_ok"><span class="chip-text">Não, aparentou ser um teto ou acima</span></label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        
+        <div class="block">
+          <div class="block-header">
+            <div class="block-number">4</div>
+            <div class="block-title">Interesse Comercial</div>
+          </div>
+          <div class="block-content">
+            <div class="grid-3">
+              <div class="form-group">
+                <label>Turma de Interesse Final</label>
+                <input type="text">
+              </div>
+              <div class="form-group">
+                <label>Turno Desejado</label>
+                <select>
+                  <option value="">Selecione...</option>
+                  <option>Matutino</option>
+                  <option>Vespertino</option>
+                  <option>Integral</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Interesse em Modalidade</label>
+                <div class="options-group">
+                  <label class="chip-label"><input type="checkbox"><span class="chip-text">Regular</span></label>
+                  <label class="chip-label"><input type="checkbox"><span class="chip-text">Semi-integral</span></label>
+                  <label class="chip-label"><input type="checkbox"><span class="chip-text">Fulltime</span></label>
+                  <label class="chip-label"><input type="checkbox"><span class="chip-text">Maple Plus</span></label>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="form-group">
+                <label>Interesse em serviços adicionais?</label>
+                <div class="options-group">
+                  <label class="chip-label"><input type="radio" name="add_ons"><span class="chip-text">Sim</span></label>
+                  <label class="chip-label"><input type="radio" name="add_ons"><span class="chip-text">Não</span></label>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Quais adicionais?</label>
+                <input type="text" placeholder="Refeições extra, atividades, etc.">
+              </div>
+            </div>
+
+            <hr class="divider">
+
+            <div class="grid-2">
+              <div class="form-group">
+                <label>Foi apresentada proposta comercial?</label>
+                <div class="options-group">
+                  <label class="chip-label"><input type="radio" name="proposta"><span class="chip-text">Sim</span></label>
+                  <label class="chip-label"><input type="radio" name="proposta"><span class="chip-text">Não</span></label>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Qual proposta foi focada?</label>
+                <input type="text" placeholder="Pacote oferecido...">
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="form-group">
+                <label>Valor Apresentado (R$)</label>
+                <input type="text" placeholder="R$ ...">
+              </div>
+              <div class="form-group">
+                <label>Condições Comerciais Apresentadas</label>
+                <input type="text" placeholder="Desconto pontualidade, isenção material, etc.">
+              </div>
+            </div>
+
+            <div class="grid-2" style="background: var(--input-bg); padding: 15px; border-radius: 8px">
+              <div class="form-group" style="margin-bottom: 0">
+                <label>Houve negociação?</label>
+                <div class="options-group">
+                  <label class="chip-label"><input type="radio" name="negociacao"><span class="chip-text">Sim</span></label>
+                  <label class="chip-label"><input type="radio" name="negociacao"><span class="chip-text">Não</span></label>
+                </div>
+              </div>
+              <div class="form-group" style="margin-bottom: 0">
+                <label>Quais pontos foram negociados?</label>
+                <input type="text" placeholder="Valores, prazos, taxas...">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        
+        <div class="block">
+          <div class="block-header">
+            <div class="block-number">5</div>
+            <div class="block-title">Status da Matrícula</div>
+          </div>
+          <div class="block-content">
+            <div class="grid-3">
+              <div class="form-group">
+                <label>Matrícula Efetivada?</label>
+                <select style="font-weight: bold; color: var(--mb-red)">
+                  <option value="">Selecione...</option>
+                  <option>SIM! Matrícula fechada</option>
+                  <option>NÃO, ainda em processo</option>
+                  <option>PERDIDO / Desistência</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Temperatura do Lead</label>
+                <div class="options-group">
+                  <label class="chip-label"><input type="radio" name="temp"><span class="chip-text">🔥 Quente</span></label>
+                  <label class="chip-label"><input type="radio" name="temp"><span class="chip-text">☀️ Morno</span></label>
+                  <label class="chip-label"><input type="radio" name="temp"><span class="chip-text">❄️ Frio</span></label>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Principal motivo para não fechar hoje</label>
+                <input type="text" placeholder="Dinheiro, cônjuge ausente, pesquisando...">
+              </div>
+            </div>
+
+            <div class="grid-3" style="background: var(--bg-color); padding: 15px; border-radius: 8px; margin-top: 15px">
+              <div class="form-group" style="margin-bottom: 0">
+                <label>Próximo passo definido com a família</label>
+                <input type="text" placeholder="O que combinamos?">
+              </div>
+              <div class="form-group" style="margin-bottom: 0">
+                <label>Data prevista para retorno</label>
+                <input type="date">
+              </div>
+              <div class="form-group" style="margin-bottom: 0">
+                <label>Necessita Follow-up?</label>
+                <div class="options-group">
+                  <label class="chip-label"><input type="radio" name="precisa_fu"><span class="chip-text">Sim</span></label>
+                  <label class="chip-label"><input type="radio" name="precisa_fu"><span class="chip-text">Não</span></label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        
+        <div class="block">
+          <div class="block-header">
+            <div class="block-number">6</div>
+            <div class="block-title">Ações de Follow-up</div>
+          </div>
+          <div class="block-content">
+            <div class="timeline">
+              
+              <div class="timeline-item">
+                <div class="action-number">Ação 1</div>
+                <div class="grid-4">
+                  <div class="form-group"><label>Data</label><input type="date"></div>
+                  <div class="form-group"><label>Horário</label><input type="time"></div>
+                  <div class="form-group"><label>Responsável</label><input type="text"></div>
+                  <div class="form-group">
+                    <label>Tipo da Ação</label>
+                    <select>
+                      <option value="">Selecione...</option>
+                      <option>WhatsApp</option>
+                      <option>Ligação</option>
+                      <option>Visita Retorno</option>
+                      <option>Evento</option>
+                      <option>E-mail</option>
+                      <option>Proposta</option>
+                      <option>Pós-visita imediato</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="grid-2">
+                  <div class="form-group">
+                    <label>Objetivo da ação</label><input type="text" placeholder="Ex: Enviar vídeo da turma e saber decisão">
+                  </div>
+                  <div class="form-group"><label>Resumo do que foi feito</label><input type="text"></div>
+                </div>
+                <div class="grid-3">
+                  <div class="form-group"><label>Reação / Comportamento da família</label><input type="text"></div>
+                  <div class="form-group">
+                    <label>Houve nova oferta?</label><select>
+                      <option>Não</option>
+                      <option>Sim</option>
+                    </select>
+                  </div>
+                  <div class="form-group"><label>Resultado da ação</label><input type="text"></div>
+                </div>
+                <div class="grid-2">
+                  <div class="form-group" style="margin-bottom: 0">
+                    <label>Próximo passo definido</label><input type="text">
+                  </div>
+                  <div class="form-group" style="margin-bottom: 0">
+                    <label>Nível de interesse atualizado</label><select>
+                      <option>Alto</option>
+                      <option>Médio</option>
+                      <option>Baixo</option>
+                      <option>Perdido</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              
+              <div class="timeline-item">
+                <div class="action-number">Ação 2</div>
+                <div class="grid-4">
+                  <div class="form-group"><label>Data</label><input type="date"></div>
+                  <div class="form-group"><label>Horário</label><input type="time"></div>
+                  <div class="form-group"><label>Responsável</label><input type="text"></div>
+                  <div class="form-group">
+                    <label>Tipo da Ação</label>
+                    <select>
+                      <option value="">Selecione...</option>
+                      <option>WhatsApp</option>
+                      <option>Ligação</option>
+                      <option>Visita Retorno</option>
+                      <option>Evento</option>
+                      <option>E-mail</option>
+                      <option>Proposta</option>
+                      <option>Pós-visita</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="grid-2">
+                  <div class="form-group"><label>Objetivo da ação</label><input type="text"></div>
+                  <div class="form-group"><label>Resumo do que foi feito</label><input type="text"></div>
+                </div>
+                <div class="grid-3">
+                  <div class="form-group"><label>Reação / Comportamento da família</label><input type="text"></div>
+                  <div class="form-group">
+                    <label>Houve nova oferta?</label><select>
+                      <option>Não</option>
+                      <option>Sim</option>
+                    </select>
+                  </div>
+                  <div class="form-group"><label>Resultado da ação</label><input type="text"></div>
+                </div>
+                <div class="grid-2">
+                  <div class="form-group" style="margin-bottom: 0">
+                    <label>Próximo passo definido</label><input type="text">
+                  </div>
+                  <div class="form-group" style="margin-bottom: 0">
+                    <label>Nível de interesse atualizado</label><select>
+                      <option>Alto</option>
+                      <option>Médio</option>
+                      <option>Baixo</option>
+                      <option>Perdido</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              
+              <div class="timeline-item">
+                <div class="action-number">Ação 3</div>
+                <div class="grid-4">
+                  <div class="form-group"><label>Data</label><input type="date"></div>
+                  <div class="form-group"><label>Horário</label><input type="time"></div>
+                  <div class="form-group"><label>Responsável</label><input type="text"></div>
+                  <div class="form-group">
+                    <label>Tipo da Ação</label>
+                    <select>
+                      <option value="">Selecione...</option>
+                      <option>WhatsApp</option>
+                      <option>Ligação</option>
+                      <option>Visita Retorno</option>
+                      <option>Evento</option>
+                      <option>E-mail</option>
+                      <option>Proposta</option>
+                      <option>Pós-visita</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="grid-2">
+                  <div class="form-group"><label>Objetivo da ação</label><input type="text"></div>
+                  <div class="form-group"><label>Resumo do que foi feito</label><input type="text"></div>
+                </div>
+                <div class="grid-3">
+                  <div class="form-group"><label>Reação / Comportamento da família</label><input type="text"></div>
+                  <div class="form-group">
+                    <label>Houve nova oferta?</label><select>
+                      <option>Não</option>
+                      <option>Sim</option>
+                    </select>
+                  </div>
+                  <div class="form-group"><label>Resultado da ação</label><input type="text"></div>
+                </div>
+                <div class="grid-2">
+                  <div class="form-group" style="margin-bottom: 0">
+                    <label>Próximo passo definido</label><input type="text">
+                  </div>
+                  <div class="form-group" style="margin-bottom: 0">
+                    <label>Nível de interesse atualizado</label><select>
+                      <option>Alto</option>
+                      <option>Médio</option>
+                      <option>Baixo</option>
+                      <option>Perdido</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              
+              <div class="timeline-item">
+                <div class="action-number">Ação 4</div>
+                <div class="grid-4">
+                  <div class="form-group"><label>Data</label><input type="date"></div>
+                  <div class="form-group"><label>Horário</label><input type="time"></div>
+                  <div class="form-group"><label>Responsável</label><input type="text"></div>
+                  <div class="form-group">
+                    <label>Tipo da ação</label>
+                    <select>
+                      <option value="">Selecione...</option>
+                      <option>WhatsApp</option>
+                      <option>Ligação</option>
+                      <option>Visita</option>
+                      <option>Evento</option>
+                      <option>E-mail</option>
+                      <option>Proposta</option>
+                      <option>Pós-visita</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="grid-2">
+                  <div class="form-group"><label>Objetivo da ação</label><input type="text"></div>
+                  <div class="form-group"><label>Resumo do que foi feito</label><input type="text"></div>
+                </div>
+                <div class="grid-3">
+                  <div class="form-group"><label>Reação / comportamento da família</label><input type="text"></div>
+                  <div class="form-group">
+                    <label>Houve nova oferta?</label>
+                    <select>
+                      <option>Não</option>
+                      <option>Sim</option>
+                    </select>
+                  </div>
+                  <div class="form-group"><label>Resultado da ação</label><input type="text"></div>
+                </div>
+                <div class="grid-2">
+                  <div class="form-group" style="margin-bottom: 0">
+                    <label>Próximo passo definido</label><input type="text">
+                  </div>
+                  <div class="form-group" style="margin-bottom: 0">
+                    <label>Nível de interesse atualizado</label>
+                    <select>
+                      <option>Alto</option>
+                      <option>Médio</option>
+                      <option>Baixo</option>
+                      <option>Perdido</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              
+              <div class="timeline-item">
+                <div class="action-number">Ação 5</div>
+                <div class="grid-4">
+                  <div class="form-group"><label>Data</label><input type="date"></div>
+                  <div class="form-group"><label>Horário</label><input type="time"></div>
+                  <div class="form-group"><label>Responsável</label><input type="text"></div>
+                  <div class="form-group">
+                    <label>Tipo da ação</label>
+                    <select>
+                      <option value="">Selecione...</option>
+                      <option>WhatsApp</option>
+                      <option>Ligação</option>
+                      <option>Visita</option>
+                      <option>Evento</option>
+                      <option>E-mail</option>
+                      <option>Proposta</option>
+                      <option>Pós-visita</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="grid-2">
+                  <div class="form-group"><label>Objetivo da ação</label><input type="text"></div>
+                  <div class="form-group"><label>Resumo do que foi feito</label><input type="text"></div>
+                </div>
+                <div class="grid-3">
+                  <div class="form-group"><label>Reação / comportamento da família</label><input type="text"></div>
+                  <div class="form-group">
+                    <label>Houve nova oferta?</label>
+                    <select>
+                      <option>Não</option>
+                      <option>Sim</option>
+                    </select>
+                  </div>
+                  <div class="form-group"><label>Resultado da ação</label><input type="text"></div>
+                </div>
+                <div class="grid-2">
+                  <div class="form-group" style="margin-bottom: 0">
+                    <label>Próximo passo definido</label><input type="text">
+                  </div>
+                  <div class="form-group" style="margin-bottom: 0">
+                    <label>Nível de interesse atualizado</label>
+                    <select>
+                      <option>Alto</option>
+                      <option>Médio</option>
+                      <option>Baixo</option>
+                      <option>Perdido</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              
+              <div class="timeline-item">
+                <div class="action-number">Ação 6</div>
+                <div class="grid-4">
+                  <div class="form-group"><label>Data</label><input type="date"></div>
+                  <div class="form-group"><label>Horário</label><input type="time"></div>
+                  <div class="form-group"><label>Responsável</label><input type="text"></div>
+                  <div class="form-group">
+                    <label>Tipo da ação</label>
+                    <select>
+                      <option value="">Selecione...</option>
+                      <option>WhatsApp</option>
+                      <option>Ligação</option>
+                      <option>Visita</option>
+                      <option>Evento</option>
+                      <option>E-mail</option>
+                      <option>Proposta</option>
+                      <option>Pós-visita</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="grid-2">
+                  <div class="form-group"><label>Objetivo da ação</label><input type="text"></div>
+                  <div class="form-group"><label>Resumo do que foi feito</label><input type="text"></div>
+                </div>
+                <div class="grid-3">
+                  <div class="form-group"><label>Reação / comportamento da família</label><input type="text"></div>
+                  <div class="form-group">
+                    <label>Houve nova oferta?</label>
+                    <select>
+                      <option>Não</option>
+                      <option>Sim</option>
+                    </select>
+                  </div>
+                  <div class="form-group"><label>Resultado da ação</label><input type="text"></div>
+                </div>
+                <div class="grid-2">
+                  <div class="form-group" style="margin-bottom: 0">
+                    <label>Próximo passo definido</label><input type="text">
+                  </div>
+                  <div class="form-group" style="margin-bottom: 0">
+                    <label>Nível de interesse atualizado</label>
+                    <select>
+                      <option>Alto</option>
+                      <option>Médio</option>
+                      <option>Baixo</option>
+                      <option>Perdido</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        
+        <div class="block">
+          <div class="block-header">
+            <div class="block-number">7</div>
+            <div class="block-title">Observações Finais</div>
+          </div>
+          <div class="block-content">
+            <div class="grid-2">
+              <div class="form-group">
+                <label>Informações adicionais relevantes</label>
+                <textarea placeholder="Registre aqui qualquer detalhe importante que complemente a leitura da família."></textarea>
+              </div>
+              <div class="form-group">
+                <label>Estratégia sugerida para conversão</label>
+                <textarea placeholder="Ex: reforçar acolhimento, retomar diferenciais pedagógicos, convidar para vivência..."></textarea>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="form-group">
+                <label>Pontos de atenção</label>
+                <textarea placeholder="Sinais de objeção, sensibilidade a investimento, adaptação, timing..."></textarea>
+              </div>
+              <div class="form-group">
+                <label>Melhor abordagem para continuidade</label>
+                <textarea placeholder="Ex: contato consultivo via WhatsApp, ligação da direção, envio de proposta resumida..."></textarea>
+              </div>
+            </div>
+            <div class="grid-3">
+              <div class="form-group">
+                <label>Melhor horário para contato</label>
+                <input type="text" placeholder="Ex: após 18h / manhã / horário comercial">
+              </div>
+              <div class="form-group">
+                <label>Existe potencial de indicação futura?</label>
+                <select>
+                  <option>Sim</option>
+                  <option>Talvez</option>
+                  <option>Não</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Existe potencial de expansão familiar (irmãos futuros)?</label>
+                <select>
+                  <option>Sim</option>
+                  <option>Talvez</option>
+                  <option>Não</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer">Maple Bear Poços de Caldas · Fichas estratégicas para pré-atendimento e acompanhamento comercial</footer>
+  
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v833ccba57c9e4d2798f2e76cebdd09a11778172276447" integrity="sha512-57MDmcccJXYtNnH+ZiBwzC4jb2rvgVCEokYN+L/nLlmO8rfYT/gIpW2A569iJ/3b+0UEasghjuZH/ma3wIs/EQ==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body></html>
